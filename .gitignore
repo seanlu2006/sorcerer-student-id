@@ -3,3 +3,5 @@ dist/
 claude-run*.log
 test-results/
 playwright-report/
+.DS_Store
+*.bak-*
