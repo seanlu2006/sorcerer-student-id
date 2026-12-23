@@ -5,7 +5,7 @@ export function isDisplayKey(key: Key): boolean {
   return (
     /^(app\.title|step\.|faction\.title|f\.\w+\.name|g\.|card\.|lic\.(title|done|issue|issuing|share|download|fetch|restart|edit)$)/.test(key) ||
     /^s\.\w+\.(name|title)$/.test(key) ||
-    /^(draw|grade)\.(\w+\.title|title|start|busy|nth|next|again|skip|changeFaction|doc)$/.test(key) ||
+    /^(draw|grade)\.(\w+\.title|title|start|busy|nth|next|again|skip|forward|changeFaction|doc)$/.test(key) ||
     key === 'share.open'
   );
 }

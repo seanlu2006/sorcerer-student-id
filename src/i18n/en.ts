@@ -30,6 +30,7 @@ export const en: Record<Key, string> = {
   'draw.start': 'Summon',
   'draw.busy': 'Summoning',
   'draw.skip': 'Show me now',
+  'draw.forward': 'Skip ahead',
   'draw.changeFaction': 'Change faction',
   'draw.nth': 'Summon no. {n}',
   'draw.next': 'Draw my grade',

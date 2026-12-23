@@ -28,6 +28,7 @@ export const zh = {
   'draw.start': '開始召喚',
   'draw.busy': '召喚中',
   'draw.skip': '直接揭曉',
+  'draw.forward': '快轉',
   'draw.changeFaction': '換陣營',
   'draw.nth': '第 {n} 次召喚',
   'draw.next': '去抽等級',

@@ -30,6 +30,7 @@ export const ja: Record<Key, string> = {
   'draw.start': '召喚する',
   'draw.busy': '召喚中',
   'draw.skip': 'すぐに見る',
+  'draw.forward': '早送り',
   'draw.changeFaction': '陣営を変える',
   'draw.nth': '{n}回目の召喚',
   'draw.next': '等級を引く',

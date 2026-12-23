@@ -6,8 +6,8 @@ import { TABLES } from '../src/i18n/index.ts';
 import { DISPLAY_EXTRA, isDisplayKey } from '../src/i18n/displayKeys.ts';
 
 const FONTS = [
-  { pkg: 'wdxl-lubrifont-tc', family: 'Lubrifont TC', langs: ['zh', 'en'] },
-  { pkg: 'wdxl-lubrifont-jp-n', family: 'Lubrifont JP', langs: ['ja'] },
+  { pkg: 'wdxl-lubrifont-tc', family: 'Lubrifont TC', langs: ['zh', 'en'], out: 'tc' },
+  { pkg: 'wdxl-lubrifont-jp-n', family: 'Lubrifont JP', langs: ['ja'], out: 'jp' },
 ];
 
 function inRange(code, spec) {
@@ -17,21 +17,21 @@ function inRange(code, spec) {
   });
 }
 
-let css = '/* 由 npm run fonts 產生，不要手改。WDXL Lubrifont，SIL OFL 1.1，見 public/licenses/ */\n';
 mkdirSync('public/licenses', { recursive: true });
 
-for (const { pkg, family, langs } of FONTS) {
+for (const { pkg, family, langs, out: name } of FONTS) {
+  let css = '/* 由 npm run fonts 產生，不要手改。WDXL Lubrifont，SIL OFL 1.1，見 public/licenses/ */\n';
   const root = `node_modules/@fontsource/${pkg}`;
   const slices = Object.entries(JSON.parse(readFileSync(`${root}/unicode.json`, 'utf8')));
   const text = langs.flatMap((l) => Object.entries(TABLES[l]).filter(([k]) => isDisplayKey(k)).map(([, v]) => v)).join('') + DISPLAY_EXTRA;
   const wanted = new Set([...text].map((c) => c.codePointAt(0)));
   let bytes = 0;
   let count = 0;
-  for (const [name, spec] of slices) {
+  for (const [slice, spec] of slices) {
     const codes = [...wanted].filter((c) => inRange(c, spec));
     if (codes.length === 0) continue;
     codes.forEach((c) => wanted.delete(c));
-    const file = `${root}/files/${pkg}-${name.replace(/[[\]]/g, '')}-400-normal.woff2`;
+    const file = `${root}/files/${pkg}-${slice.replace(/[[\]]/g, '')}-400-normal.woff2`;
     const out = await subsetFont(readFileSync(file), String.fromCodePoint(...codes), { targetFormat: 'woff2' });
     bytes += out.length;
     count += codes.length;
@@ -39,7 +39,6 @@ for (const { pkg, family, langs } of FONTS) {
     css += `@font-face{font-family:'${family}';font-weight:400;font-display:swap;src:url(data:font/woff2;base64,${out.toString('base64')}) format('woff2');unicode-range:${range}}\n`;
   }
   copyFileSync(`${root}/LICENSE`, `public/licenses/${pkg}-OFL.txt`);
+  writeFileSync(`src/fonts/${name}.css`, css);
   console.log(`${family}: ${count} glyphs, ${(bytes / 1024).toFixed(1)} KB, missing: ${[...wanted].map((c) => String.fromCodePoint(c)).join('') || 'none'}`);
 }
-writeFileSync('src/fonts/fonts.css', css);
-console.log(`fonts.css ${(css.length / 1024).toFixed(1)} KB`);

@@ -10,12 +10,12 @@
 - [ ] 4. README.md 寫啟動與操作；PROGRESS.md 寫已完成與已知問題
 
 ## 步驟
-- [ ] A. 專案骨架（Vite + TypeScript、ESLint、Vitest、Playwright）
-- [ ] B. 純邏輯與單元測試（抽選、狀態、帳號解析、證號、分享文字）
-- [ ] C. 三語文案與 12 位原創術師
-- [ ] D. 程式繪製的立繪與紋章
-- [ ] E. 兩段抽選演出、音效、重抽儀式、減少動態
-- [ ] F. 學生證 Canvas、頭貼、下載、分享
+- [x] A. 專案骨架（Vite + TypeScript、ESLint、Vitest、Playwright）
+- [x] B. 純邏輯與單元測試（抽選、狀態、帳號解析、證號、分享文字）
+- [x] C. 三語文案與 12 位原創術師
+- [x] D. 程式繪製的立繪與紋章
+- [x] E. 兩段抽選演出、音效、重抽儀式、減少動態
+- [x] F. 學生證 Canvas、頭貼、下載、分享
 - [ ] G. Playwright 正式版流程與截圖
 - [ ] H. README、獨立驗證、收尾
 

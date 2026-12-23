@@ -4,9 +4,11 @@ const PORT = 4173;
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 90_000,
+  timeout: 150_000,
   fullyParallel: true,
-  workers: 3,
+  workers: 2,
+  // 機器忙的時候畫面更新會變慢，放寬等待，不放寬檢查內容
+  expect: { timeout: 15_000 },
   reporter: [['list']],
   use: { baseURL: `http://localhost:${PORT}`, trace: 'retain-on-failure' },
   projects: [

@@ -28,6 +28,11 @@ export function crestSvg(id: FactionId, className = 'crest'): string {
   return `<svg class="${className}" viewBox="0 0 100 100" aria-hidden="true" focusable="false">${BODY[id]}</svg>`;
 }
 
+/** 放進別的 SVG 裡用，尺寸就是 100x100，不會被外層撐大 */
+export function crestGroup(id: FactionId): string {
+  return `<g>${BODY[id]}</g>`;
+}
+
 /** 給 Canvas 用的獨立 SVG，顏色直接寫死 */
 export function crestImageSvg(id: FactionId, color: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 100 100">${BODY[id].replaceAll('currentColor', color)}</svg>`;

@@ -429,7 +429,8 @@ function backdrop(faction: FactionId, id: SorcererId): string {
   return `<rect width="600" height="800" fill="#cf2a14"/>${cuts}<rect width="600" height="800" fill="url(#tone)" opacity=".5"/>`;
 }
 
-export function portraitSvg(faction: FactionId, id: SorcererId): string {
+/** cutout 為真時只畫人、沒有背景，拿來做剪影。 */
+export function portraitSvg(faction: FactionId, id: SorcererId, cutout = false): string {
   const [body = '', loose = ''] = ART[id]().split(LOOSE);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
     <defs>
@@ -437,9 +438,9 @@ export function portraitSvg(faction: FactionId, id: SorcererId): string {
       <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
       <filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="fat"/><feFlood flood-color="${CUT[faction]}"/><feComposite in2="fat" operator="in" result="edge"/><feMerge><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    ${backdrop(faction, id)}
+    ${cutout ? '' : backdrop(faction, id)}
     <g filter="url(#cut)">${body}</g>
-    ${loose}
+    ${cutout ? '' : loose}
   </svg>`;
 }
 
