@@ -49,8 +49,9 @@
 /* ── 抽選共用版面 ─────────────────────── */
 .draw { flex: 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 32px; width: 100%; max-width: 1280px; margin: 0 auto; padding: 24px; }
 .stage { display: grid; place-items: center; min-height: calc(var(--cw) * 2); }
-.rig { position: relative; width: calc(var(--cw) * 2); height: calc(var(--cw) * 1.95); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; perspective: 1200px; }
-[data-phase='idle'] .rig { cursor: pointer; }
+.rig { position: relative; width: calc(var(--cw) * 2); height: calc(var(--cw) * 1.95); user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; perspective: 1200px; }
+/* 只有等著被按住的時候才鎖捲動，其他時候手指從這裡也能捲頁面 */
+[data-phase='idle'] .rig { cursor: pointer; touch-action: none; }
 .panel { position: relative; padding: 32px; background: var(--panel); color: var(--ink); border-radius: 2px; }
 .panel h1 { font: 400 clamp(2rem, 3.4vw, 2.75rem)/1.15 var(--display); text-wrap: balance; }
 .panel .who { font-size: clamp(2.5rem, 4.6vw, 4rem); line-height: 1.05; }

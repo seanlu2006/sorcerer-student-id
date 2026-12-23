@@ -4,7 +4,7 @@ import { SPARKS } from '../art/scenes.ts';
 import type { FactionId, SorcererId } from '../data/types.ts';
 import { sfx } from '../fx/audio.ts';
 import { burst, centerOf } from '../fx/particles.ts';
-import type { Show } from '../fx/show.ts';
+import { reducedMotion, type Show } from '../fx/show.ts';
 import { find } from '../lib/dom.ts';
 
 /**
@@ -91,10 +91,10 @@ const kosen: Ceremony = {
     const card = find(rig, '.card');
     const c = centerOf(card);
     for (let i = 0; i < 6 && !show.skipped; i++) {
-      setTimeout(() => {
+      show.after(i * 130, () => {
         sfx.chalk();
         burst({ kind: 'dust', x: c.x - c.w / 2 + (c.w / 6) * (i + 0.5), y: c.y, count: 14, colors: SPARKS.kosen, speed: 120, size: 7, life: 0.9, gravity: 220, jitterY: c.h * 0.9 });
-      }, i * 130);
+      });
     }
     // 裁切要放在圖上：放在翻面的卡片上會破壞 3D 變形
     await show.play(find(rig, '.front .portrait'), [{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: 860, easing: 'linear' });
@@ -145,7 +145,7 @@ const mahoraga: Ceremony = {
       sfx.clunk();
       const c = centerOf(rig);
       burst({ kind: 'shard', x: c.x, y: c.y - (c.h / 2) * ((RINGS[locked - 1]?.r ?? 0) / 300), count: 12, colors: SPARKS.mahoraga, speed: 300, size: 5, life: 0.6 });
-      if (typeof navigator.vibrate === 'function') navigator.vibrate(25);
+      if (typeof navigator.vibrate === 'function' && !reducedMotion()) navigator.vibrate(25);
     }
   },
   async reveal(rig, id, show) {

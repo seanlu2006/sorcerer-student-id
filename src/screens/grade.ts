@@ -182,7 +182,7 @@ export const gradeScreen: Screen = ({ root, state, dispatch, go, announce }) => 
     sfx.chime(tier);
     if (tier === 5 && !show.skipped) {
       for (let i = 0; i < 5; i++) {
-        setTimeout(() => burst({ kind: 'paper', x: window.innerWidth / 2, y: -20, count: 24, colors: GOLD, speed: 160, angle: Math.PI / 2, spread: 2, size: 7, life: 2.8, gravity: 260, jitterX: window.innerWidth }), i * 260);
+        show.after(i * 260, () => burst({ kind: 'paper', x: window.innerWidth / 2, y: -20, count: 24, colors: GOLD, speed: 160, angle: Math.PI / 2, spread: 2, size: 7, life: 2.8, gravity: 260, jitterX: window.innerWidth }));
       }
     }
     await show.wait(420);

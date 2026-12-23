@@ -19,6 +19,8 @@ export interface GameState {
   handle: string;
   /** data URL，只存在這個瀏覽器分頁 */
   avatar: string | null;
+  /** 頭貼從哪來：'upload' 或當時查詢的帳號。換了帳號才知道要重抓。 */
+  avatarFrom: string | null;
   issuedAt: number | null;
   serial: string | null;
 }
@@ -35,6 +37,7 @@ export const INITIAL: Readonly<GameState> = {
   name: '',
   handle: '',
   avatar: null,
+  avatarFrom: null,
   issuedAt: null,
   serial: null,
 };
@@ -44,7 +47,8 @@ export type Action =
   | { type: 'sorcererDrawn'; sorcerer: SorcererId }
   | { type: 'gradeDrawn'; grade: GradeId; blessing: number }
   | { type: 'next' }
-  | { type: 'profile'; name?: string; handle?: string; avatar?: string | null }
+  | { type: 'profile'; name?: string; handle?: string }
+  | { type: 'photo'; avatar: string | null; from: string | null }
   | { type: 'issued'; at: number; serial: string }
   | { type: 'edit' }
   | { type: 'restart' };
@@ -76,8 +80,9 @@ export function reduce(state: GameState, action: Action): GameState {
         ...state,
         name: action.name ?? state.name,
         handle: action.handle ?? state.handle,
-        avatar: action.avatar === undefined ? state.avatar : action.avatar,
       };
+    case 'photo':
+      return { ...state, avatar: action.avatar, avatarFrom: action.avatar === null ? null : action.from };
     case 'issued':
       if (state.step !== 'license') return state;
       return { ...state, issuedAt: action.at, serial: action.serial };
@@ -85,7 +90,7 @@ export function reduce(state: GameState, action: Action): GameState {
       return { ...state, issuedAt: null, serial: null };
     case 'restart':
       // 帳號資料留著，重玩不用再打一次
-      return { ...INITIAL, name: state.name, handle: state.handle, avatar: state.avatar };
+      return { ...INITIAL, name: state.name, handle: state.handle, avatar: state.avatar, avatarFrom: state.avatarFrom };
   }
 }
 

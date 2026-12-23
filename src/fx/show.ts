@@ -4,6 +4,7 @@ export class Cancelled extends Error {}
 export class Show {
   private readonly anims = new Set<Animation>();
   private readonly waiters = new Set<() => void>();
+  private readonly timers = new Set<ReturnType<typeof setTimeout>>();
   private skipping = false;
   private dead = false;
 
@@ -41,6 +42,15 @@ export class Show {
     this.check();
   }
 
+  /** 排一個不擋流程的小效果，離開畫面時會一起取消 */
+  after(ms: number, run: () => void): void {
+    const timer = setTimeout(() => {
+      this.timers.delete(timer);
+      run();
+    }, ms);
+    this.timers.add(timer);
+  }
+
   /** 直接跳到結果 */
   skip(): void {
     this.skipping = true;
@@ -49,6 +59,7 @@ export class Show {
 
   cancel(): void {
     this.dead = true;
+    this.timers.forEach((t) => clearTimeout(t));
     this.flush();
   }
 

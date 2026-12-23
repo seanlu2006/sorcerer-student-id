@@ -122,8 +122,8 @@ describe('流程狀態', () => {
     expect([s.sorcererDraws, s.gradeDraws, s.sameGrade]).toEqual([2, 2, true]);
   });
   it('重玩會留下帳號資料，清掉抽選結果', () => {
-    const s = reduce(run({ type: 'chooseFaction', faction: 'kosen' }, { type: 'profile', name: '甲', handle: 'a', avatar: 'data:x' }), { type: 'restart' });
-    expect(s).toMatchObject({ step: 'faction', faction: null, name: '甲', handle: 'a', avatar: 'data:x' });
+    const s = reduce(run({ type: 'chooseFaction', faction: 'kosen' }, { type: 'profile', name: '甲', handle: 'a' }, { type: 'photo', avatar: 'data:x', from: 'a' }), { type: 'restart' });
+    expect(s).toMatchObject({ step: 'faction', faction: null, name: '甲', handle: 'a', avatar: 'data:x', avatarFrom: 'a' });
   });
   it('存檔讀得回來，壞掉的存檔會重新開始', () => {
     const s = run({ type: 'chooseFaction', faction: 'sukuna' }, { type: 'sorcererDrawn', sorcerer: 'go' });

@@ -18,6 +18,18 @@ describe('抓頭貼', () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(null, { status })));
     expect(await reason(fetchAvatar('a'))).toBe(expected);
   });
+  it('圖片傳到一半卡住，12 秒後會放棄', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('fetch', (_: string, init: RequestInit) => Promise.resolve({
+      ok: true,
+      status: 200,
+      blob: () => new Promise((_ok, fail) => init.signal?.addEventListener('abort', () => fail(new DOMException('', 'AbortError')))),
+    }));
+    const job = reason(fetchAvatar('a'));
+    await vi.advanceTimersByTimeAsync(12_100);
+    expect(await job).toBe('network');
+    vi.useRealTimers();
+  });
   it('斷線會回報 network', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
     expect(await reason(fetchAvatar('a'))).toBe('network');

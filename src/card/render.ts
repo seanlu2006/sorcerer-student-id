@@ -35,6 +35,8 @@ function cached(key: string, make: () => string): Promise<HTMLImageElement> {
   if (!hit) {
     hit = loadImage(svgUrl(make()));
     images.set(key, hit);
+    // 失敗的不要留著，下次才有機會重來
+    hit.catch(() => images.delete(key));
   }
   return hit;
 }

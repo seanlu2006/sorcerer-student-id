@@ -22,34 +22,30 @@ export function avatarUrl(handle: string): string {
 }
 
 export async function fetchAvatar(handle: string, signal?: AbortSignal): Promise<string> {
-  let response: Response;
   // 不用 AbortSignal.any：iOS 17.4 以前沒有
   const stop = new AbortController();
   const abort = () => stop.abort();
   const timer = setTimeout(abort, TIMEOUT);
   signal?.addEventListener('abort', abort, { once: true });
   try {
-    response = await fetch(avatarUrl(handle), {
+    const response = await fetch(avatarUrl(handle), {
       signal: stop.signal,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });
-  } catch {
+    if (response.status === 404 || response.status === 400) throw new AvatarFailure('notFound');
+    if (response.status === 429 || response.status === 403) throw new AvatarFailure('rate');
+    if (!response.ok) throw new AvatarFailure('network');
+    // 計時要涵蓋到圖片讀完，不然傳到一半卡住會永遠等下去
+    return await squarePhoto(await response.blob());
+  } catch (e) {
+    // 服務給了打不開的圖，對玩家來說就是沒抓到，不是他選錯檔案
+    if (e instanceof AvatarFailure && e.reason !== 'image') throw e;
     throw new AvatarFailure('network');
   } finally {
     clearTimeout(timer);
     signal?.removeEventListener('abort', abort);
   }
-  if (response.status === 404 || response.status === 400) throw new AvatarFailure('notFound');
-  if (response.status === 429 || response.status === 403) throw new AvatarFailure('rate');
-  if (!response.ok) throw new AvatarFailure('network');
-  let blob: Blob;
-  try {
-    blob = await response.blob();
-  } catch {
-    throw new AvatarFailure('network');
-  }
-  return squarePhoto(blob);
 }
 
 /** 置中裁成正方形並縮到 512px。整段都在瀏覽器裡做。 */

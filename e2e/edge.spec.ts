@@ -53,6 +53,25 @@ test.describe('頭貼失敗的備援', () => {
   });
 });
 
+test('重玩時換了帳號，不會把上一個人的頭貼印上去', async ({ page }) => {
+  const errors = watchErrors(page);
+  const asked = await mockAvatar(page);
+  await page.goto('/');
+  await quickToLicense(page);
+  await page.locator('#handle').fill('first_one');
+  await id(page, 'issue').click();
+  await expect(id(page, 'issued')).toBeVisible();
+  await id(page, 'restart').click();
+  await quickToLicense(page, 'sukuna');
+  await page.reload();
+  await expect(page.locator('#handle')).toHaveValue('@first_one');
+  await page.locator('#handle').fill('second_one');
+  await id(page, 'issue').click();
+  await expect(id(page, 'issued')).toBeVisible();
+  expect(asked.map((u) => new URL(u).pathname)).toEqual(['/x/first_one', '/x/second_one']);
+  expect(errors).toEqual([]);
+});
+
 test('重抽要按住：輕點不算，按到底才會道別再召喚', async ({ page }) => {
   const errors = watchErrors(page);
   await page.goto('/');

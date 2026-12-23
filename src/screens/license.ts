@@ -16,6 +16,7 @@ import { publicUrl } from '../lib/shareText.ts';
 import type { Screen } from './context.ts';
 
 const EASE_OUT = 'cubic-bezier(.16,1,.3,1)';
+const UPLOAD = 'upload';
 
 export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) => {
   const faction = state().faction as FactionId;
@@ -35,8 +36,8 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
 
   let blob: Blob | null = null;
   let renderNo = 0;
-  /** 目前照片是哪個帳號抓來的。自己上傳的、或重新整理前留下的都算 keep。 */
-  let photoFrom: string | null = state().avatar ? 'keep' : null;
+  /** 證件沒畫成功時要讓玩家知道，不能只是按鈕一直不能按 */
+  let broken = false;
   /** 這個帳號已經抓失敗過，就不再擋核發 */
   let failedFor: string | null = null;
 
@@ -46,6 +47,23 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
   };
 
   async function redraw(): Promise<void> {
+    try {
+      broken = false;
+      await paint();
+    } catch {
+      broken = true;
+      reportBroken();
+    }
+  }
+
+  function reportBroken(): void {
+    const message = panel.querySelector<HTMLElement>('.message');
+    if (!broken || !message) return;
+    message.dataset['kind'] = 'error';
+    bind(message, 'err.card');
+  }
+
+  async function paint(): Promise<void> {
     const no = ++renderNo;
     const d = data();
     blob = null;
@@ -127,9 +145,8 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
       say('lic.fetching', 'busy');
       try {
         const avatar = await fetchAvatar(handle, leaving.signal);
-        photoFrom = handle;
         failedFor = null;
-        dispatch({ type: 'profile', avatar });
+        dispatch({ type: 'photo', avatar, from: handle });
         say('lic.fetched');
         sfx.flip();
         await redraw();
@@ -138,9 +155,8 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
         if (leaving.signal.aborted) return false;
         failedFor = handle;
         // 舊帳號的頭貼不能留在新帳號的證件上
-        if (photoFrom !== 'keep' && photoFrom !== null) {
-          photoFrom = null;
-          dispatch({ type: 'profile', avatar: null });
+        if (state().avatar !== null && state().avatarFrom !== UPLOAD && state().avatarFrom !== handle) {
+          dispatch({ type: 'photo', avatar: null, from: null });
           void redraw();
         }
         say(`err.${e instanceof AvatarFailure ? e.reason : 'network'}`, 'error');
@@ -172,8 +188,7 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
       if (!picked) return;
       void squarePhoto(picked)
         .then((avatar) => {
-          photoFrom = 'keep';
-          dispatch({ type: 'profile', avatar });
+          dispatch({ type: 'photo', avatar, from: UPLOAD });
           say('lic.uploaded');
           sfx.flip();
           return redraw();
@@ -208,7 +223,10 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
       void (async () => {
         const handle = readHandle();
         if (handle === null) return;
-        const mustPull = handle !== '' && photoFrom !== 'keep' && photoFrom !== handle && failedFor !== handle;
+        const from = state().avatarFrom;
+        const mustPull = handle !== '' && from !== UPLOAD && from !== handle && failedFor !== handle;
+        // 帳號清空了，就不要留著上一個帳號的頭貼
+        if (handle === '' && from !== null && from !== UPLOAD) dispatch({ type: 'photo', avatar: null, from: null });
         // 抓失敗會停在這裡說明原因；再按一次就不貼照片直接核發
         if (mustPull && !(await pull(handle))) return;
         issueBtn.disabled = true;
@@ -311,6 +329,7 @@ export const licenseScreen: Screen = ({ root, state, dispatch, go, announce }) =
       ]),
     );
     syncButtons();
+    reportBroken();
     if (fresh) {
       title.focus({ preventScroll: true });
       announce(t('lic.done'));

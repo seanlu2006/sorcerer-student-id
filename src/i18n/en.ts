@@ -2,7 +2,7 @@ import type { Key } from './zh.ts';
 
 export const en: Record<Key, string> = {
   'app.title': 'Kosen Sorcerer ID',
-  'app.lead': 'Choose a faction, draw a sorcerer to partner with, then draw your own grade. You leave with a student ID that has your face on it.',
+  'app.lead': 'Choose a faction, draw a sorcerer to partner with, then draw your own grade. You leave with a student ID that has your profile picture on it.',
   'app.footer': 'An unofficial fan-made mini game, not affiliated with the original author, publisher or studio. All characters are original.',
   'app.lang': 'Language',
   'app.sound.on': 'Turn sound off',
@@ -47,7 +47,7 @@ export const en: Record<Key, string> = {
   'grade.next': 'Collect my ID',
   'grade.again': 'Hold to tear it up and retest',
   'grade.againHint': 'A torn appraisal cannot be put back together',
-  'grade.same': 'Same grade again. The appraiser says no more tests are needed. This is you.',
+  'grade.same': 'Same grade again. The appraiser wrote "consistent" and underlined it.',
 
   'g.g4': 'Grade 4',
   'g.g3': 'Grade 3',
@@ -118,7 +118,7 @@ export const en: Record<Key, string> = {
   's.toru.bye': 'Keep a shell to remember me by. It\'s light, it won\'t take up room.',
 
   's.toki.name': 'Toki Ibuki',
-  's.toki.title': 'Paper Cutter',
+  's.toki.title': 'Silhouette Cutter',
   's.toki.intro': 'Her scissors have cut shadows, fog, and one argument that ran past midnight. In a good mood, she trims strangers\' fringes.',
   's.toki.quote': 'Hold still. That worry on your shoulder? I\'ll snip it off.',
   's.toki.bye': 'Clean cut. We\'re still friends next time.',
@@ -159,10 +159,12 @@ export const en: Record<Key, string> = {
   'lic.alt': 'Student ID. Name {name}, X account {handle}, {faction}, partner sorcerer {sorcerer}, {grade}, ID number {serial}, issued {date}.',
 
   'err.handle': 'That doesn\'t look like an X account. Only letters, numbers and underscores, up to 15 characters.',
-  'err.notFound': 'No public picture found for this account. It may be misspelled, private, or have no picture set. You can upload a photo instead.',
+  'err.notFound': 'No public picture found for this account. It may be misspelled, or have no picture set. You can upload a photo instead.',
   'err.rate': 'The picture lookup service is busy and not taking requests right now. Upload a photo, or try again in a few minutes.',
   'err.network': 'Could not reach the picture lookup service. The connection may be unstable, or a browser extension blocked it. Please upload a photo instead.',
   'err.image': 'This file could not be opened. Please choose a JPG, PNG or WebP image.',
+
+  'err.card': 'The ID could not be drawn. Reload the page to try again, your results are still here.',
 
   'share.text': 'I got my Kosen sorcerer student ID.\n{faction}, {grade}, partnered with {sorcerer}.\n"{blessing}"\n#SorcererStudentID',
   'share.copied': 'Image copied. Paste it into the X post window and it will appear.',

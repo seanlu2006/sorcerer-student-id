@@ -13,7 +13,7 @@ export const ja: Record<Key, string> = {
   'step.grade': '等級を引く',
   'step.license': '学生証',
 
-  'faction.title': 'まず、どこに付く',
+  'faction.title': 'まずは陣営選び',
   'f.kosen.name': '高専陣営',
   'f.kosen.line': '授業、祓除、たまった報告書',
   'f.mahoraga.name': '魔虚羅陣営',
@@ -47,7 +47,7 @@ export const ja: Record<Key, string> = {
   'grade.next': '学生証を受け取る',
   'grade.again': '長押しで破って、再鑑定',
   'grade.againHint': '破った鑑定書は元に戻りません',
-  'grade.same': 'また同じ等級。鑑定官いわく、もう調べなくていい。これがあなたです。',
+  'grade.same': 'また同じ等級。鑑定官いわく、「ぶれない人だ」。',
 
   'g.g4': '四級',
   'g.g3': '三級',
@@ -159,10 +159,12 @@ export const ja: Record<Key, string> = {
   'lic.alt': '学生証。氏名 {name}、Xアカウント {handle}、{faction}、相棒の術師 {sorcerer}、{grade}、証番号 {serial}、発行日 {date}。',
 
   'err.handle': 'Xアカウントの形式ではないようです。使えるのは英数字とアンダーバー、15文字までです。',
-  'err.notFound': 'このアカウントの公開アイコンが見つかりません。つづり違い、非公開、または未設定かもしれません。写真のアップロードもできます。',
+  'err.notFound': 'このアカウントの公開アイコンが見つかりません。つづりが違うか、まだ設定されていないのかもしれません。写真のアップロードもできます。',
   'err.rate': 'アイコン検索サービスが混み合っていて、いまは受け付けてもらえません。写真を使うか、数分後にもう一度試してください。',
   'err.network': 'アイコン検索サービスにつながりません。通信が不安定か、拡張機能に止められている可能性があります。写真をアップロードしてください。',
   'err.image': 'このファイルは開けません。JPG、PNG、WebPの画像を選んでください。',
+
+  'err.card': '学生証を描けませんでした。ページを再読み込みしてください。引いた結果は残っています。',
 
   'share.text': '高専の術師学生証をもらいました。\n{faction}、{grade}。相棒は{sorcerer}。\n「{blessing}」\n#術師学生証',
   'share.copied': '画像をコピーしました。Xの投稿画面で貼り付けてください。',
