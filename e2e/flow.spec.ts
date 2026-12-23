@@ -98,7 +98,7 @@ for (const run of RUNS) {
       await id(page, 'to-license').click();
       await expect(id(page, 'license-card')).toBeVisible();
       await page.locator('#handle').fill('@demo_student');
-      await page.locator('#name').fill('七海 測試');
+      await page.locator('#name').fill('試玩同學');
       await id(page, 'fetch-avatar').click();
       await expect(id(page, 'photo-status')).toHaveAttribute('data-kind', 'ok');
       expect(asked).toEqual(['https://unavatar.io/x/demo_student?fallback=false']);
@@ -108,7 +108,7 @@ for (const run of RUNS) {
       await expect(id(page, 'issued')).toBeVisible();
       await expect(id(page, 'share')).toBeEnabled();
       const label = (await id(page, 'license-card').getAttribute('aria-label')) ?? '';
-      expect(label).toContain('七海 測試');
+      expect(label).toContain('試玩同學');
       expect(label).toContain('@demo_student');
       expect(label).toContain(partner);
       expect(label).toContain(run.grade);

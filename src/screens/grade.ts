@@ -114,14 +114,14 @@ export const gradeScreen: Screen = ({ root, state, dispatch, go, announce }) => 
     await show.play(find(rig, '.env-flap'), [{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(180deg)' }], { duration: 480, easing: 'cubic-bezier(.4,0,.2,1)' });
     find(rig, '.env-flap').style.zIndex = '0';
     sfx.paper();
-    await show.play(find(rig, '.letter'), [{ transform: 'translate(-50%, 0) scale(.86)' }, { transform: 'translate(-50%, -62%) scale(.92)' }], { duration: 780, easing: EASE_OUT });
+    await show.play(find(rig, '.letter'), [{ transform: 'translate(-50%, 0) scale(.86)' }, { transform: 'translate(-50%, -52%) scale(.92)' }], { duration: 780, easing: EASE_OUT });
     find(rig, '.letter').style.zIndex = '5';
     // 出了信封就不用再裁，光線才不會被切掉
     find(rig, '.letter').style.clipPath = 'none';
     for (const part of ['.env-back', '.env-front', '.env-flap']) {
       void show.play(find(rig, part), [{ translate: '0 0', opacity: 1 }, { translate: '0 70%', opacity: 0 }], { duration: 560, easing: 'cubic-bezier(.6,0,.9,.3)' }).catch(() => undefined);
     }
-    await show.play(find(rig, '.letter'), [{ transform: 'translate(-50%, -62%) scale(.92)' }, { transform: 'translate(-50%, var(--settle)) scale(1)' }], { duration: 620, easing: EASE_OUT });
+    await show.play(find(rig, '.letter'), [{ transform: 'translate(-50%, -52%) scale(.92)' }, { transform: 'translate(-50%, var(--settle)) scale(1)' }], { duration: 620, easing: EASE_OUT });
   }
 
   /** 等級名輪轉，越來越慢，最後停在空白 */

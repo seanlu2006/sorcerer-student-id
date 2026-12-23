@@ -23,15 +23,22 @@ export function avatarUrl(handle: string): string {
 
 export async function fetchAvatar(handle: string, signal?: AbortSignal): Promise<string> {
   let response: Response;
-  const timeout = AbortSignal.timeout(TIMEOUT);
+  // 不用 AbortSignal.any：iOS 17.4 以前沒有
+  const stop = new AbortController();
+  const abort = () => stop.abort();
+  const timer = setTimeout(abort, TIMEOUT);
+  signal?.addEventListener('abort', abort, { once: true });
   try {
     response = await fetch(avatarUrl(handle), {
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
+      signal: stop.signal,
       credentials: 'omit',
       referrerPolicy: 'no-referrer',
     });
   } catch {
     throw new AvatarFailure('network');
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', abort);
   }
   if (response.status === 404 || response.status === 400) throw new AvatarFailure('notFound');
   if (response.status === 429 || response.status === 403) throw new AvatarFailure('rate');
