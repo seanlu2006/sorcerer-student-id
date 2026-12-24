@@ -16,17 +16,17 @@ export function translate(lang: Lang, key: Key, vars: Vars = {}): string {
   return TABLES[lang][key].replace(/\{(\w+)\}/g, (whole, name: string) => String(vars[name] ?? whole));
 }
 
-/** 依瀏覽器語言清單挑第一個會的，都不會就用繁體中文。 */
+/** 依瀏覽器語言清單挑第一個會的，都不會就用英文。 */
 export function detectLang(preferred: readonly string[]): Lang {
   for (const tag of preferred) {
     const base = tag.toLowerCase().split('-')[0];
     if (base === 'zh' || base === 'en' || base === 'ja') return base;
   }
-  return 'zh';
+  return 'en';
 }
 
 const KEY = 'sorcerer-id/lang';
-let current: Lang = 'zh';
+let current: Lang = 'en';
 const listeners = new Set<() => void>();
 
 export function initLang(): void {
@@ -37,7 +37,8 @@ export function initLang(): void {
     // 讀不到就依瀏覽器語言
   }
   const known = LANGS.find((l) => l === saved);
-  current = known ?? detectLang(navigator.languages);
+  // 沒有存過語言偏好就一律從英文開始
+  current = known ?? 'en';
   document.documentElement.lang = HTML_LANG[current];
 }
 

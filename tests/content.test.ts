@@ -28,12 +28,12 @@ describe('三語文案', () => {
   it('英文版沒有混進中日文（證件上的「高専」除外）', () => {
     for (const k of keys) expect(TABLES.en[k].replace('高専', ''), k).not.toMatch(/[぀-ヿ一-鿿]/);
   });
-  it('依瀏覽器語言挑選，都不支援就用繁中', () => {
+  it('依瀏覽器語言挑選，都不支援就用英文', () => {
     expect(detectLang(['ja-JP', 'en'])).toBe('ja');
     expect(detectLang(['fr-FR', 'en-GB'])).toBe('en');
     expect(detectLang(['zh-CN'])).toBe('zh');
-    expect(detectLang(['ko-KR'])).toBe('zh');
-    expect(detectLang([])).toBe('zh');
+    expect(detectLang(['ko-KR'])).toBe('en');
+    expect(detectLang([])).toBe('en');
   });
   it('所有組合的分享文字加上網址都在 X 的 280 字內', () => {
     for (const lang of LANGS) for (const f of FACTIONS) for (const id of ROSTER[f]) for (const g of GRADES) for (let i = 0; i < BLESSINGS_PER_GRADE; i++) {
